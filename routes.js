@@ -1622,7 +1622,14 @@
     if (typeof f !== 'function' || f.__wgate) return;
     var wrapped = function(){
       if (hold) return;                  // タグを押した流れの中では描き替えない
-      return f.apply(this, arguments);
+      // 御朱印タグのランキングは神社だけにする（2026-12-09）
+      // どの段の filter も currentType で神社/お寺を絞るので、その間だけ「神社」にする
+      var isGs = false, keepType;
+      try { isGs = (typeof currentTag !== 'undefined' && currentTag === 'goshuin'); } catch(e){}
+      if (!isGs) return f.apply(this, arguments);
+      try { keepType = currentType; currentType = 'shrine'; } catch(e){}
+      try { return f.apply(this, arguments); }
+      finally { try { currentType = keepType; } catch(e){} }
     };
     wrapped.__wgate = true;
     wrapped.__orig  = f;
@@ -4490,4 +4497,16 @@
   }
   var n = 0;
   (function run(){ if (!install() && n++ < 100) setTimeout(run, 100); })();
+})();
+
+
+/* __wabiTagbarPurple : 絞り込みタグの帯は、神社を選んでも常に紫にする（2026-12-09）
+   ・index.html の .tagbar は背景が var(--red) なので、神社モードだと赤になっていた
+   ・背景色だけを寺モードと同じ紫（#3a1d5d）に固定する。ほかの色・余白は変えない */
+(function(){
+  if (window.__wabiTagbarPurple) return;
+  window.__wabiTagbarPurple = true;
+  var css = document.createElement('style');
+  css.textContent = '.app .tagbar,.app[data-theme] .tagbar{background:#3a1d5d !important;}';
+  (document.head || document.documentElement).appendChild(css);
 })();
