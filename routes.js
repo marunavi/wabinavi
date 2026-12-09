@@ -4055,6 +4055,7 @@
     '生田神社': '@gosyuin_japan_watanabe（Instagram）',
     '大山祇神社': '@goshuinger_red（Instagram）',
     '竈門神社': '@goshuinger_red（Instagram）',
+    '大宮氷川神社': '@hiro_powerspot_jinja（Instagram）',
     // 同じ名前の寺社が別の県にもあるもの（「名前@都道府県」で登録）
     '長谷寺@奈良県': '@goshuinger_red（Instagram）',
     '長谷寺@神奈川県': '@gosyuin_japan_watanabe（Instagram）',
@@ -4205,7 +4206,8 @@
     ['願成就院','静岡県','願成就院','goshuinger_red'],
     ['生田神社','兵庫県','生田神社','gosyuin_japan_watanabe'],
     ['大山祇神社','愛媛県','大山祇神社','goshuinger_red'],
-    ['竈門神社','福岡県','竈門神社','goshuinger_red']
+    ['竈門神社','福岡県','竈門神社','goshuinger_red'],
+    ['大宮氷川神社','埼玉県','大宮氷川神社','hiro_powerspot_jinja']
   ];
   function src(g){ return './' + encodeURIComponent(g[2]) + '.jpg'; }
   function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
