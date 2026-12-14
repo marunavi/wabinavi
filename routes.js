@@ -628,7 +628,7 @@
         '#wabiLegSheet .wls-s{font-size:12px;color:#6B6B6B;margin:0 0 12px;line-height:1.6;}',
         '#wabiLegSheet a.wls-leg{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e6dcc4;border-radius:12px;margin-bottom:8px;text-decoration:none;color:#2F2F2F;background:#fffdf7;}',
         '#wabiLegSheet .wls-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3a1d5d;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}',
-        '#wabiLegSheet .wls-nm{flex:1;font-size:14px;font-weight:700;line-height:1.5;}',
+        '#wabiLegSheet .wls-nm{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.5;}',
         '#wabiLegSheet .wls-go{font-size:12px;color:#a83320;font-weight:700;white-space:nowrap;}',
         '#wabiLegSheet .wls-x{display:block;width:100%;margin-top:6px;padding:12px;border:none;border-radius:12px;background:#f1ece3;color:#3a1d5d;font-size:14px;font-weight:700;}'
       ].join('');
@@ -644,6 +644,9 @@
     }
     h += '<button class="wls-x" type="button">閉じる</button></div>';
     var d = document.createElement('div'); d.id = 'wabiLegSheet'; d.innerHTML = h;
+    // ページが横にはみ出していても、見えている画面の幅に合わせる
+    try { var vw = (window.visualViewport && window.visualViewport.width) || document.documentElement.clientWidth;
+          if (vw) { d.style.right = 'auto'; d.style.width = vw + 'px'; } } catch(e){}
     d.addEventListener('click', function(ev){
       if (ev.target === d || (ev.target.classList && ev.target.classList.contains('wls-x'))) d.remove();
     });
