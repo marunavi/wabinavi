@@ -4647,13 +4647,14 @@
   document.head.appendChild(css);
 
   // ① 待ち時間
-  var TOTAL = 3500, DELAYS = [250, 800, 1350, 1900, 2450];
+  // 2026-12-14 SIMBAの指示で 3.5秒 → 2秒 に
+  var TOTAL = 2000, DELAYS = [150, 450, 800, 1150, 1500];
   function tune(){
     var steps = document.querySelectorAll('#aiLoadSteps .ai-load-step');
     if (!steps.length) return false;
     [].forEach.call(steps, function(s, i){ s.setAttribute('data-delay', DELAYS[i] != null ? DELAYS[i] : i * 550); });
     var note = document.querySelector('#pgAiLoading .ai-load-note');
-    if (note) note.textContent = '※ 約3秒ほどで完了します';
+    if (note) note.textContent = '※ 約2秒ほどで完了します';
     return true;
   }
   function install(){
@@ -4668,7 +4669,7 @@
       var steps = document.querySelectorAll('#aiLoadSteps .ai-load-step');
       [].forEach.call(steps, function(s){ s.classList.remove('done'); });
       [].forEach.call(steps, function(s, i){
-        var d = parseInt(s.getAttribute('data-delay'), 10) || i * 550;
+        var d = parseInt(s.getAttribute('data-delay'), 10) || i * 350;
         setTimeout(function(){ s.classList.add('done'); }, d);
       });
       setTimeout(function(){
