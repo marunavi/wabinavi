@@ -4694,3 +4694,14 @@
   css.textContent = '.app .tagbar,.app[data-theme] .tagbar{background:#3a1d5d !important;}';
   (document.head || document.documentElement).appendChild(css);
 })();
+
+/* __wabiHideQuick : トップの「4つの入口」カード（神社・お寺を探す／御朱印を探す／
+   AIで巡拝ルートを作る／参拝記録をシェアする）を非表示にする（2026-12-14 SIMBAの指示）
+   ・作る処理はそのまま残し、見えなくするだけ（戻すときはこのブロックを消す） */
+(function(){
+  if (window.__wabiHideQuick) return;
+  window.__wabiHideQuick = true;
+  var css = document.createElement('style');
+  css.textContent = '#pgHome .wsp-quick{display:none !important;}';
+  (document.head || document.documentElement).appendChild(css);
+})();
