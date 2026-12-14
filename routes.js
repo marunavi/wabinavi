@@ -293,6 +293,9 @@
     if (names.length === 1) {
       url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(names[0]);
     } else {
+      if ((route.transport === '電車' || route.transport === 'バス') && names.length > 2 && typeof window.openNaviPublic === 'function') {
+        window.openNaviPublic(names, route.transport, names); return;
+      }
       var mode = route.transport === '徒歩' ? 'walking'
                : (route.transport === '電車' || route.transport === 'バス') && names.length === 2 ? 'transit'
                : 'driving'; // 経由地ありは乗換案内非対応のため車モードで開く
@@ -603,6 +606,65 @@
     return u;
   }
 
+  // ── 電車・バスのナビ（2026-12-14）──────────────────
+  //   Googleマップは「電車＋経由地」の経路を出せない（車の経路になってしまう）。
+  //   そこで経由地があるときは「区間ごと」に電車の案内を開けるよう、
+  //   区間の一覧を下から出す。1区間だけなら、そのまま電車の案内を開く。
+  function transitLegUrl(a, b){
+    return 'https://www.google.com/maps/dir/?api=1'
+         + '&origin=' + encodeURIComponent(a)
+         + '&destination=' + encodeURIComponent(b)
+         + '&travelmode=transit';
+  }
+  function escH(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function showLegSheet(p, lb){
+    var old = document.getElementById('wabiLegSheet'); if (old) old.remove();
+    if (!document.getElementById('wabiLegCss')){
+      var st = document.createElement('style'); st.id = 'wabiLegCss';
+      st.textContent = [
+        '#wabiLegSheet{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;}',
+        '#wabiLegSheet .wls-in{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;box-sizing:border-box;}',
+        '#wabiLegSheet .wls-t{font-family:"Shippori Mincho",serif;font-weight:800;font-size:16px;color:#3a1d5d;margin:0 0 4px;}',
+        '#wabiLegSheet .wls-s{font-size:12px;color:#6B6B6B;margin:0 0 12px;line-height:1.6;}',
+        '#wabiLegSheet a.wls-leg{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e6dcc4;border-radius:12px;margin-bottom:8px;text-decoration:none;color:#2F2F2F;background:#fffdf7;}',
+        '#wabiLegSheet .wls-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3a1d5d;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}',
+        '#wabiLegSheet .wls-nm{flex:1;font-size:14px;font-weight:700;line-height:1.5;}',
+        '#wabiLegSheet .wls-go{font-size:12px;color:#a83320;font-weight:700;white-space:nowrap;}',
+        '#wabiLegSheet .wls-x{display:block;width:100%;margin-top:6px;padding:12px;border:none;border-radius:12px;background:#f1ece3;color:#3a1d5d;font-size:14px;font-weight:700;}'
+      ].join('');
+      document.head.appendChild(st);
+    }
+    var h = '<div class="wls-in"><p class="wls-t">🚃 電車・バスでの道案内</p>'
+          + '<p class="wls-s">Googleマップは、電車で寄り道を含む道順を一度に出せません。<br>今いる区間をタップすると、電車・バスの乗り換え案内が開きます。</p>';
+    for (var i = 0; i < p.length - 1; i++){
+      h += '<a class="wls-leg" target="_blank" rel="noopener" href="' + escH(transitLegUrl(p[i], p[i+1])) + '">'
+         + '<span class="wls-n">' + (i + 1) + '</span>'
+         + '<span class="wls-nm">' + escH(lb[i] || '') + ' → ' + escH(lb[i+1] || '') + '</span>'
+         + '<span class="wls-go">電車で案内 ›</span></a>';
+    }
+    h += '<button class="wls-x" type="button">閉じる</button></div>';
+    var d = document.createElement('div'); d.id = 'wabiLegSheet'; d.innerHTML = h;
+    d.addEventListener('click', function(ev){
+      if (ev.target === d || (ev.target.classList && ev.target.classList.contains('wls-x'))) d.remove();
+    });
+    document.body.appendChild(d);
+  }
+  // ナビを開く入口（交通手段に合わせて開き方を変える）
+  function openNavi(points, transport, labels){
+    var t = transport || window._aiSelTrans || '';
+    var raw = (points || []), p = [], lb = [];
+    for (var q = 0; q < raw.length; q++){
+      if (!raw[q]) continue;
+      if (p.length && String(raw[q]) === String(p[p.length - 1])) continue;
+      p.push(raw[q]); lb.push((labels && labels[q]) || raw[q]);
+    }
+    if (!p.length) return;
+    if (travelMode(t) === 'transit' && p.length >= 3) { showLegSheet(p, lb); return; }
+    var url = buildUrl(p, t);
+    if (url) window.open(url, '_blank', 'noopener');
+  }
+  window.openNaviPublic = openNavi;
+
   // 名前の並び → Googleに渡す地点の並び
   //   ・座標が分かればそれを使う
   //   ・1番目から遠すぎる座標は捨てる（拾い間違いよけ）
@@ -681,8 +743,7 @@
       var names = namesInPreview();
       if (!names.length) return;
       var pts = resolvePoints(names);
-      var url = buildUrl(pts, transportOf(names[0]));
-      if (url) window.open(url, '_blank');
+      openNavi(pts, transportOf(names[0]), names);
     };
   }
 
@@ -704,8 +765,7 @@
       }
       if (!names.length) return;
       var pts = resolvePoints(names);
-      var url = buildUrl(pts, transportOf(names[0]));
-      if (url) window.open(url, '_blank', 'noopener');
+      openNavi(pts, transportOf(names[0]), names);
     };
   }
 
@@ -980,6 +1040,10 @@
           return (typeof window.nameWithPlacePublic === 'function') ? window.nameWithPlacePublic(s.name) : s.name;
         });
         if (!pts.length) { toast('この記録には行き先が入っていません'); return; }
+        if (typeof window.openNaviPublic === 'function') {
+          window.openNaviPublic(pts, r.transport, (r.spots || []).map(function(s){ return s.name; }));
+          return;
+        }
         var url = (typeof window.navUrlPublic === 'function') ? window.navUrlPublic(pts, r.transport) : null;
         if (url) window.open(url, '_blank');
       };
