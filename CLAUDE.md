@@ -71,6 +71,10 @@
 - **Places `nearbySearch` の `type:'place_of_worship'` は神社・寺・教会を全部返す。**
   神社だけ選んでも寺が混ざる原因だった
 - **Google Maps の `dir/?api=1` は transit + waypoints を受け付けない**（入力画面のまま）
+- **Googleの写真URL（PhotoService.GetPhoto）は古くなると使えなくなる。**
+  そのときGoogleはエラーにせず「地図に赤い×」の100pxの画像を返す（onerrorでは気づけない）。
+  `naturalWidth <= 120` を失敗とみなす。URLを長く保存しない（投稿写真は1時間）。
+  救済は `routes.js` の `__wabiImgRescue`（ウィキペディアの代表写真に差し替え、2026-12-20）
 - **GitHubのアップロードURLは `/upload/<ブランチ>/<パス>`。**
   `/upload/data` はブランチ`data`の意味になる。正しくは `/upload/main/data`
 
