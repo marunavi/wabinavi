@@ -3706,8 +3706,9 @@
   window.__wabiPostPhoto = true;
 
   var CACHE_KEY = 'wabiPostPhoto';
-  var TTL = 7 * 24 * 60 * 60 * 1000;   // 7日
+  var TTL = 60 * 60 * 1000;   // 1時間（2026-12-20 7日→1時間。Googleの写真URLは古くなると「×」画像になるため）
   var PHOTO = {};                       // 寺社名 → 確認できた写真URL
+  var RETRIED = {};                     // 取り直しは1回まで
 
   function loadCache(){
     try {
@@ -3769,10 +3770,19 @@
         card.classList.remove('noimg');
         if (!im.getAttribute('data-wpp')){
           im.setAttribute('data-wpp', '1');
-          im.addEventListener('error', function(){
-            // 写真URLの期限切れなど：覚えている内容を捨てて鳥居に戻す
+          var bad = function(){
+            // 写真URLの期限切れなど：覚えている内容を捨てて鳥居に戻し、1回だけ取り直す
             dropCache(post.shrine); delete PHOTO[post.shrine];
             card.classList.add('noimg');
+            if (!RETRIED[post.shrine] && placesReady()){
+              RETRIED[post.shrine] = 1;
+              setTimeout(lookupAll, 300);
+            }
+          };
+          im.addEventListener('error', bad);
+          // 期限切れのURLでも Google はエラーにせず「地図に赤い×」の小さな画像（100px）を返す（2026-12-20）
+          im.addEventListener('load', function(){
+            if (im.naturalWidth > 0 && im.naturalWidth <= 120 && /googleapis|googleusercontent/.test(im.src)) bad();
           });
         }
       } else {
@@ -4704,4 +4714,240 @@
   var css = document.createElement('style');
   css.textContent = '#pgHome .wsp-quick{display:none !important;}';
   (document.head || document.documentElement).appendChild(css);
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   __wabiImgRescue : Googleの写真が出ないときの「救済」（2026-12-20）
+
+   ★何が起きていたか★
+   ランキング・みんなの最新投稿・おすすめイベント・近くの飲食店／宿 などの写真は、
+   すべて Google（Places）から「その場で」取ってきている。
+   Google の写真URLは時間がたつと使えなくなる（iPhoneで開きっぱなしのページを
+   後で見る、7日間覚えておいた写真URL など）。使えないURLを読むと、Google は
+   エラーにせず「地図に赤い×」の小さな画像（100px）を返す。
+   そのため「地図みたいな画像が表紙になる」「写真が出ない」状態になっていた。
+   ウィキメディアの写真（記事・ルート）は出ている。
+
+   ★直し方（見た目は変えない）★
+   ① 神社・お寺の写真が読み込めなかったら、日本語版ウィキペディアの
+      その寺社の記事の代表写真（ウィキメディア・コモンズ）に差し替える。
+      ・同名の別の寺社を拾わないよう、ランキングでは記事の座標と
+        寺社の座標が 8km 以内のときだけ使う。曖昧さ回避ページは使わない
+      ・地図・ロゴ・図（svg）は使わない
+   ② おすすめイベントは、最初からウィキペディアの代表写真を使う
+      （Googleの1枚目が地図になる問題の対策。取れないときだけGoogle）
+   ③ 飲食店・宿など寺社以外は代わりの写真が無いので、
+      空白にせず元のアイコン表示に戻す
+   ④ みんなの最新投稿は専用の処理（__wabiPostPhoto）が写真を管理しているので触らない。
+      そちらに「×」画像の見分けと、1回だけの取り直しを足した。覚えておく期間も7日→1時間
+   ⑤ iPhoneで開きっぱなしのページを1時間以上たって戻ったときは読み直す
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  if (window.__wabiImgRescue) return;
+  window.__wabiImgRescue = true;
+
+  var WKEY = 'wabiWikiPhoto', WTTL = 30 * 24 * 60 * 60 * 1000;   // 30日
+  var wiki = {}, waiting = {};
+  try {
+    var o = JSON.parse(localStorage.getItem(WKEY) || '{}'), now = Date.now();
+    Object.keys(o).forEach(function(k){ if (o[k] && now - (o[k].t || 0) < WTTL) wiki[k] = o[k]; });
+  } catch(e){}
+  function saveWiki(){
+    try { localStorage.setItem(WKEY, JSON.stringify(wiki)); } catch(e){}
+  }
+
+  function isG(u){ return /maps\.googleapis\.com\/maps\/api\/place|googleusercontent\.com/.test(String(u || '')); }
+  function bgUrl(el){
+    var m = String(el.style.backgroundImage || '').match(/url\(["']?(.*?)["']?\)/);
+    return m ? m[1] : '';
+  }
+  function clean(n){ return String(n || '').replace(/[（(].*$/, '').replace(/^\s+|\s+$/g, ''); }
+  function km(a, b, c, d){
+    var r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r;
+    return Math.sqrt(x * x + y * y) * 6371;
+  }
+  function coordOf(name){
+    try {
+      var n = clean(name);
+      for (var i = 0; i < SHRINES.length; i++){
+        var s = SHRINES[i];
+        if (s && (s.name === name || clean(s.name) === n) && typeof s.lat === 'number') return [s.lat, s.lng];
+      }
+    } catch(e){}
+    return null;
+  }
+
+  // ウィキペディアの記事の代表写真を取る。見つからなければ cb('')
+  function wikiPhoto(name, cb){
+    var n = clean(name);
+    if (!n) return cb('');
+    var c = coordOf(name), key = n + (c ? '@' + c[0].toFixed(2) + ',' + c[1].toFixed(2) : '');
+    if (wiki[key]) return cb(wiki[key].u || '');
+    if (waiting[key]) { waiting[key].push(cb); return; }
+    waiting[key] = [cb];
+    var url = 'https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1'
+            + '&prop=pageimages%7Ccoordinates%7Cpageprops&ppprop=disambiguation'
+            + '&piprop=thumbnail%7Cname&pithumbsize=640&titles=' + encodeURIComponent(n);
+    function done(u){
+      wiki[key] = { u: u, t: Date.now() }; saveWiki();
+      var l = waiting[key] || []; delete waiting[key];
+      l.forEach(function(f){ try { f(u); } catch(e){} });
+    }
+    fetch(url).then(function(r){ return r.json(); }).then(function(j){
+      var pages = (j && j.query && j.query.pages) || {}, u = '';
+      Object.keys(pages).forEach(function(id){
+        var p = pages[id];
+        if (!p || p.missing !== undefined || (p.pageprops && p.pageprops.disambiguation !== undefined)) return;
+        if (!p.thumbnail || !p.thumbnail.source) return;
+        if (/\.svg|map|Map|MAP|地図|位置|location|Location|logo|Logo|ロゴ|紋/.test(p.pageimage || '')) return;
+        if (c){
+          var pc = p.coordinates && p.coordinates[0];
+          if (!pc || km(c[0], c[1], pc.lat, pc.lon) > 8) return;   // 同名の別の寺社
+        }
+        u = p.thumbnail.source;
+      });
+      done(u);
+    }).catch(function(){
+      var l = waiting[key] || []; delete waiting[key];        // 通信失敗は覚えない（次回また試す）
+      l.forEach(function(f){ try { f(''); } catch(e){} });
+    });
+  }
+
+  // 写真が読み込めるか確かめる（同じURLなのでブラウザのキャッシュを使う）
+  var MINW = 120;   // Googleの「×」画像は100px。これ以下は失敗とみなす
+  var probed = {};
+  function probe(u, cb){
+    if (probed[u] !== undefined) return cb(probed[u]);
+    var im = new Image(), fin = false;
+    function end(ok){ if (fin) return; fin = true; probed[u] = ok; cb(ok); }
+    im.onload = function(){ end(im.naturalWidth > MINW); };
+    im.onerror = function(){ end(false); };
+    setTimeout(function(){ end(false); }, 12000);
+    im.src = u;
+  }
+
+  // どの寺社の写真か
+  function nameOf(el){
+    var c;
+    if ((c = el.closest('.rcard'))){ var rn = c.querySelector('.rname'); return rn ? rn.textContent : ''; }
+    if ((c = el.closest('.wev-card'))){ var im = c.querySelector('.im'); return im ? im.getAttribute('data-ph') || '' : ''; }
+    return '';   // 飲食店・宿などは対象外
+  }
+
+  var saved = (typeof WeakMap === 'function') ? new WeakMap() : null;   // 消されたアイコン
+
+  function setImg(el, u){
+    el.setAttribute('data-wrescue', '1');
+    if (el.tagName === 'IMG'){
+      el.removeAttribute('srcset'); el.src = u;
+    } else {
+      el.style.backgroundImage = 'url("' + u + '")';
+    }
+  }
+  function restoreIcon(el){
+    if (el.tagName === 'IMG'){
+      el.style.visibility = 'hidden'; el.setAttribute('data-whid', '1');   // 「×」画像は見せない
+      return;
+    }
+    el.setAttribute('data-wrescue', 'icon');
+    el.style.backgroundImage = 'none';
+    var nodes = saved && saved.get(el);
+    if (nodes && !el.childNodes.length) nodes.forEach(function(n){ el.appendChild(n); });
+  }
+
+  function rescue(el){
+    if (el.getAttribute('data-wrescue')) return;
+    if (el.closest('.wcp-card')) return;   // 最新投稿は専用の処理（__wabiPostPhoto）に任せる
+    el.setAttribute('data-wrescue', 'busy');
+    var nm = nameOf(el);
+    if (!nm){ el.removeAttribute('data-wrescue'); restoreIcon(el); return; }
+    wikiPhoto(nm, function(u){
+      el.removeAttribute('data-wrescue');
+      if (u) setImg(el, u); else restoreIcon(el);
+    });
+  }
+
+  // ① 画像（img）の読み込み失敗
+  document.addEventListener('error', function(ev){
+    var t = ev.target;
+    if (t && t.tagName === 'IMG' && isG(t.src)) rescue(t);
+  }, true);
+  document.addEventListener('load', function(ev){
+    var t = ev.target;
+    if (t && t.tagName === 'IMG' && isG(t.src) && t.naturalWidth <= MINW) rescue(t);
+  }, true);
+
+  // 背景画像の要素を確かめる
+  function checkBg(el){
+    if (el.getAttribute('data-wrescue')) return;
+    var u = bgUrl(el);
+    if (!isG(u)) return;
+    // ② イベントは最初からウィキペディア優先
+    if (el.closest('.wev-card')){
+      el.setAttribute('data-done', '1');
+      var nm = nameOf(el);
+      el.setAttribute('data-wrescue', 'busy');
+      wikiPhoto(nm, function(w){
+        el.removeAttribute('data-wrescue');
+        if (w) { setImg(el, w); return; }
+        el.setAttribute('data-wrescue', 'g');           // Googleのまま。読めなければアイコンへ
+        probe(u, function(ok){ if (!ok && bgUrl(el) === u) restoreIcon(el); });
+      });
+      return;
+    }
+    probe(u, function(ok){
+      if (!ok && bgUrl(el) === u) rescue(el);
+    });
+  }
+  function checkImg(img){
+    if (img.getAttribute('data-wrescue') || !isG(img.src)) return;
+    if (img.complete && img.naturalWidth <= MINW && img.getAttribute('src')) rescue(img);
+  }
+
+  function scan(root){
+    if (!root || !root.querySelectorAll) return;
+    if (root.style && root.style.backgroundImage) checkBg(root);
+    root.querySelectorAll('[style*="background"]').forEach(checkBg);
+    root.querySelectorAll('img').forEach(checkImg);
+  }
+
+  var mo = new MutationObserver(function(list){
+    list.forEach(function(m){
+      var t = m.target;
+      if (m.type === 'childList'){
+        // Googleの写真を入れるとき、アイコンが消される → 失敗したら戻せるように取っておく
+        if (saved && t.classList && t.classList.contains('im') && m.removedNodes.length && !saved.get(t)){
+          saved.set(t, [].slice.call(m.removedNodes));
+        }
+        [].forEach.call(m.addedNodes, function(n){ if (n.nodeType === 1) scan(n); });
+      } else if (m.type === 'attributes'){
+        if (m.attributeName === 'style') checkBg(t);
+        else if (m.attributeName === 'src' && t.tagName === 'IMG') {
+          if (t.getAttribute('data-wrescue') === '1') { t.removeAttribute('data-wrescue'); }   // 自分が入れた写真
+          else { t.removeAttribute('data-wrescue'); if (t.getAttribute('data-whid')) { t.removeAttribute('data-whid'); t.style.visibility = ''; } }
+          checkImg(t);
+        }
+      }
+    });
+  });
+  function start(){
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'src'] });
+    scan(document.body);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+
+  // iPhoneのSafariは、閉じずに置いておいたページを後で「そのまま」表示することがある。
+  // その時点でGoogleの写真URLは使えなくなっているので、1時間以上たっていたら読み直す。
+  var bornAt = Date.now();
+  window.addEventListener('pageshow', function(ev){
+    if (ev.persisted && Date.now() - bornAt > 60 * 60 * 1000) location.reload();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState !== 'visible' || Date.now() - bornAt < 6 * 60 * 60 * 1000) return;
+    probed = {};                 // 6時間以上開きっぱなしだった → 写真を確かめ直す
+    scan(document.body);
+  });
+
+  window.__wabiWikiPhoto = wikiPhoto;   // 確認用
 })();
