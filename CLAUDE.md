@@ -27,6 +27,11 @@
 | `routes.js` | 206KB | さらに後付け。**index.htmlより先に読まれる** |
 | `mypage.js` | 22KB | マイページ |
 | `pc.html` | 239KB | PC版。**未完成のため一般公開は停止中**。concierge.jsを読まない |
+
+**PC版トップ（2026-12-21〜公開中）**: `pc.html` ではなく、`routes.js` の `__wabiPcTop` が
+PC（スマホUA以外）かつ幅1100px以上のとき `<html>` に `wabi-pc` を付け、スマホ版トップの部品を
+横広に並べ替えている（写真は `hero-pc.jpg`）。トップ以外のページは今まで通り。
+デザイン元：claude.ai のデザインキャンバス「わびなび PC版トップページ モックアップ」案1
 | `articles-data.json` | 19KB | 記事の一覧データ |
 | `articles/神社/` `articles/寺院/` | | 記事の実体（.md と .html の両方） |
 
