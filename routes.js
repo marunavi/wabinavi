@@ -4951,3 +4951,158 @@
 
   window.__wabiWikiPhoto = wikiPhoto;   // 確認用
 })();
+
+/* ══════════════════════════════════════════════════════════════
+   __wabiPcTop : PC版トップページ（案1）（2026-12-21 SIMBAの指示で公開）
+   ・PC（スマホ以外のブラウザ）で画面幅が 1100px 以上のときだけ、
+     <html> に wabi-pc を付けて、トップページを横に広いレイアウトにする
+   ・中身（検索・ランキング・ルート・御朱印・投稿・記事など）は
+     スマホ版の部品をそのまま使う → 機能と情報はスマホ版と同じ
+   ・トップ以外のページは今まで通り（幅500pxの表示）
+   ・スマホ・タブレット（縦）には一切影響しない
+   ・デザイン案：claude.ai の「わびなび PC版トップページ モックアップ」案1
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  if (window.__wabiPcTop) return;
+  window.__wabiPcTop = true;
+
+  var MOBILE = /Mobi|Android|iPhone|iPod|iPad/i.test(navigator.userAgent || '');
+  function judge(){
+    var on = !MOBILE && window.innerWidth >= 1100;
+    document.documentElement.classList.toggle('wabi-pc', on);
+  }
+  judge();
+  window.addEventListener('resize', judge);
+
+  var P = 'html.wabi-pc body .app #pgHome';
+  var css = [
+    /* 外枠：トップのときだけ .app を全幅に */
+    'html.wabi-pc body .app:has(#pgHome.on){max-width:none !important;width:100% !important;box-shadow:none !important}',
+    'html.wabi-pc body{background:#f7f3ec !important}',
+    P + '.on{display:grid !important;grid-template-columns:minmax(32px,1fr) repeat(12,minmax(0,96px)) minmax(32px,1fr);column-gap:32px;row-gap:0;padding-bottom:40px}',
+    P + ' > *{grid-column:2 / 14;min-width:0;max-width:none !important;width:auto !important;margin-left:0 !important;margin-right:0 !important;box-sizing:border-box;order:20}',
+    /* 並び順（スマホ版のHTMLの順番とは別に、PCでは案1の順にする） */
+    P + ' > .site-hd,' + P + ' > .hero{order:0}',
+    P + ' > .tagbar{order:1}', P + ' > .sec{order:2}', P + ' > .ai-preview{order:3}', P + ' > .wsp-gs{order:4}',
+    P + ' > .community-section,' + P + ' > .home-sec:has(#artList){order:5}',
+    P + ' > .theme-section-hd{order:6}', P + ' > #themeGrid{order:7}',
+    P + ' > .home-sec:has(#osupplyList),' + P + ' > .home-sec:has(#seasonList),' + P + ' > .home-sec:has(#tourList),' + P + ' > .home-sec:has(#ecGrid){order:8;overflow:hidden}',
+    P + ' > #wabiLegal{order:9}',
+
+    /* ヘッダー */
+    P + ' > .site-hd{grid-column:1 / -1;padding:0 max(32px, calc((100% - 1504px) / 2)) !important;height:76px;background:#fff !important;border-bottom:1px solid #e8dfcf;z-index:50}',
+    P + ' .wpc-nav{display:flex;gap:26px;flex:1;margin-left:40px;align-items:center}',
+    P + ' .wpc-nav button{border:0;background:none;padding:8px 0;font:500 15px/1 "Noto Sans JP",sans-serif;color:#3a1d5d;cursor:pointer}',
+    P + ' .wpc-nav button:hover{color:#a83320}',
+    'html:not(.wabi-pc) .wpc-nav{display:none !important}',
+
+    /* 大きな写真のトップ */
+    P + ' > .hero{grid-column:1 / -1;position:relative !important;min-height:640px;padding:0 !important;overflow:hidden;background:#f7f3ec !important;border-radius:0 !important}',
+    P + ' .hero .hero-bg-wrap{position:absolute !important;inset:0 !important;aspect-ratio:auto !important;height:auto !important;background:url(hero-pc.jpg) center 62% / cover no-repeat !important;border-radius:0 !important}',
+    P + ' .hero .hero-ov{background:linear-gradient(90deg,rgba(247,243,236,.96) 0%,rgba(247,243,236,.9) 34%,rgba(247,243,236,.25) 62%,rgba(247,243,236,0) 80%) !important;opacity:1 !important}',
+    P + ' .hero .hero-ct{position:absolute !important;left:max(32px, calc((100% - 1504px) / 2));top:40px;width:640px !important;max-width:640px !important;height:auto !important;padding:0 !important;justify-content:flex-start !important;text-align:left !important;overflow:visible !important}',
+    P + ' .hero .hero-icon{display:none !important}',
+    P + ' .hero .hero-copy{width:auto !important;height:auto !important;text-align:left !important;margin:0 !important;padding:0 !important}',
+    P + ' .hero .hero-ct{display:block !important}',
+    P + ' .hero .hero-copy-main{font-size:36px !important;line-height:1.4 !important;text-align:left !important}',
+    P + ' .hero .hero-copy-main span{display:block !important}',
+    P + ' .hero .hero-copy-sub{font-size:15px !important;line-height:1.8 !important;margin-top:10px !important;text-align:left !important;max-height:none !important;overflow:visible !important;-webkit-line-clamp:unset !important}',
+    P + ' .hero .hero-search{position:relative !important;z-index:2;width:560px !important;max-width:560px !important;margin:300px 0 56px max(32px, calc((100% - 1504px) / 2)) !important;box-shadow:0 16px 40px rgba(58,29,93,.14) !important}',
+
+    /* テーマのボタン列：全幅の紫の帯 */
+    P + ' > .tagbar{grid-column:1 / -1;padding:10px max(32px, calc((100% - 1504px) / 2)) !important;border-radius:0 !important}',
+    P + ' > .tagbar .tagrow{flex-wrap:wrap !important;overflow:visible !important;max-width:none !important}',
+
+    /* ランキング：左に検索、右に5列 */
+    P + ' > .sec{display:grid !important;grid-template-columns:280px minmax(0,1fr);grid-template-areas:"hd hd" "sel list" "btn list" "meta list" ". list" ". more";column-gap:32px;row-gap:12px;align-content:start;padding:48px 0 16px !important}',
+    P + ' > .sec > .sechd{grid-area:hd}',
+    P + ' > .sec > .selwrap{grid-area:sel;flex-direction:column !important;gap:10px !important}',
+    P + ' > .sec > .selwrap .sel{width:100% !important}',
+    P + ' > .sec > .btn-search{grid-area:btn;width:100% !important;margin:0 !important}',
+    P + ' > .sec > .rmeta{grid-area:meta}',
+    P + ' > .sec > #list{grid-area:list;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:16px !important;align-self:start}',
+    P + ' > .sec > .wabi-more-rank{grid-area:more;justify-self:start}',
+
+    /* おすすめ巡拝ルート：5列 */
+    P + ' > .ai-preview{margin-top:40px !important}',
+    P + ' > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:16px !important;overflow:visible !important}',
+
+    /* 御朱印：6列 */
+    P + ' > .wsp-gs{padding:40px 0 8px !important}',
+    P + ' > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:16px !important}',
+    P + ' > .wsp-gs .wsp-gs-all{max-width:360px;margin-left:auto;margin-right:auto}',
+
+    /* みんなの最新投稿 ｜ おすすめ記事 */
+    P + ' > .community-section{grid-column:2 / 8;padding:40px 0 0 !important}',
+    P + ' > .community-section .wcp-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}',
+    P + ' > .home-sec:has(#artList){grid-column:8 / 14;padding:40px 0 0 !important}',
+
+    /* テーマで巡るベスト10：7列 */
+    P + ' > .theme-section-hd{padding:48px 0 0 !important}',
+    P + ' > #themeGrid{grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:14px !important;padding:16px 0 0 !important}',
+
+    /* 参拝のお供｜イベント｜ツアー｜御朱印グッズ：4列 */
+    P + ' > .home-sec:has(#osupplyList){grid-column:2 / 5;padding:48px 0 0 !important}',
+    P + ' > .home-sec:has(#seasonList){grid-column:5 / 8;padding:48px 0 0 !important}',
+    P + ' > .home-sec:has(#tourList){grid-column:8 / 11;padding:48px 0 0 !important}',
+    P + ' > .home-sec:has(#ecGrid){grid-column:11 / 14;padding:48px 0 0 !important}',
+    P + ' > .home-sec:has(#osupplyList) > div:last-child,' + P + ' > .home-sec:has(#seasonList) > div:last-child,' + P + ' > .home-sec:has(#tourList) > div:last-child,' + P + ' > .home-sec:has(#ecGrid) > div:last-child{overflow-x:auto !important}',
+
+    P + ' > #wabiLegal{grid-column:1 / -1;margin-top:48px !important}',
+    'html.wabi-pc #osupplyList,html.wabi-pc #seasonList,html.wabi-pc #tourList,html.wabi-pc #ecGrid{max-width:100% !important;margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;scroll-padding-left:0 !important}',
+    /* 画面下のメニューはトップでは隠し、同じ項目をヘッダーに出す */
+    'html.wabi-pc body:has(#pgHome.on) #wabiNav{display:none !important}'
+  ].join('\n');
+  var st = document.createElement('style');
+  st.id = 'wabiPcTopCss';
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  // ヘッダーのメニュー（PCだけ表示。押すとトップの該当コーナーへ移動）
+  var MENU = [
+    ['ホーム',       null],
+    ['神社・お寺',   '#pgHome > .sec'],
+    ['御朱印',       '#pgHome > .wsp-gs'],
+    ['巡拝ルート',   '#pgHome > .ai-preview'],
+    ['みんなの投稿', '#pgHome > .community-section'],
+    ['記事',         '#artList'],
+    ['イベント',     '#seasonList'],
+    ['ツアー',       '#tourList'],
+    ['マップ',       '@マップ'],
+    ['マイページ',   '@マイページ']
+  ];
+  function go(sel){
+    if (sel && sel.charAt(0) === '@') {
+      // 画面下のメニュー（#wabiNav）の同じ名前のボタンを押す
+      var name = sel.slice(1), bs = document.querySelectorAll('#wabiNav .wn');
+      for (var i = 0; i < bs.length; i++) { if ((bs[i].textContent || '').replace(/\s/g, '') === name) { bs[i].click(); return; } }
+      return;
+    }
+    if (!sel) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var el = document.querySelector(sel);
+    if (!el) return;
+    var sec = el.closest('#pgHome > *') || el;
+    var y = sec.getBoundingClientRect().top + window.pageYOffset - 88;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  function addNav(){
+    var hd = document.querySelector('#pgHome > .site-hd');
+    if (!hd || hd.querySelector('.wpc-nav')) return !!hd;
+    var nav = document.createElement('nav');
+    nav.className = 'wpc-nav';
+    nav.setAttribute('aria-label', 'メインメニュー');
+    MENU.forEach(function(m){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = m[0];
+      b.addEventListener('click', function(){ go(m[1]); });
+      nav.appendChild(b);
+    });
+    var logo = hd.querySelector('.site-hd-logo');
+    if (logo && logo.nextSibling) hd.insertBefore(nav, logo.nextSibling); else hd.appendChild(nav);
+    return true;
+  }
+  if (!addNav()){
+    var n = 0, iv = setInterval(function(){ if (addNav() || ++n > 50) clearInterval(iv); }, 200);
+  }
+})();
