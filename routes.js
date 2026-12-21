@@ -19,7 +19,7 @@
 
   var R = [
     {
-      id:'r1', name:'東国三社巡り', emoji:'⛩',
+      id:'r1', name:'東国三社巡り【茨城県・千葉県】', emoji:'⛩',
       transport:'車', time:'約4時間', totalMove:'総移動時間 約45分',
       desc:'国譲り神話で活躍した武神タケミカヅチとフツヌシ、そして道案内の神クナドを巡る「東国三社参り」。江戸っ子が「お伊勢参りのみそぎ参り」と呼んだ由緒ある巡拝です。三社を巡って集める「東国三社守」も人気。強い決断力と勝負運を授かる、人生の転機にこそ訪れたい旅です',
       tags:['関東最強の開運','東国三社守'],
@@ -32,19 +32,19 @@
       ]
     },
     {
-      id:'r2', name:'えびす・だいこく両参り', emoji:'🎣',
+      id:'r2', name:'えびす・だいこく両参り【島根県】', emoji:'🎣',
       transport:'車', time:'約5時間', totalMove:'総移動時間 約1時間30分',
       desc:'国造りを成しとげた大国主大神（だいこく様）と、その御子神・事代主神（えびす様）。出雲大社と美保神社の両方をお参りする「えびすだいこく両参り」は、片方だけでは「片参り」と言われる山陰の古き習わしです。縁結びと商売繁盛、親子の神様から二重の福を授かります',
       tags:['縁結び','商売繁盛'],
       cardDesc:'出雲の大国さまとえびす様、<br>親子の神を巡る山陰の旅',
-      cardTag:'縁結び', cardImg: IMG[1],
+      cardTag:'縁結び', cardImg: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Haiden_of_Izumo-taisha-1.JPG/960px-Haiden_of_Izumo-taisha-1.JPG',   // 2026-12-21 海の写真→出雲大社 拝殿（ウィキメディア・コモンズ）
       spots:[
         {name:'出雲大社',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Haiden_of_Izumo-taisha-1.JPG/960px-Haiden_of_Izumo-taisha-1.JPG',deity:'大国主大神',addr:'島根県出雲市大社町杵築東195',loc:'島根県出雲市',move:'出発地から約25分',benefit:'縁結び・福徳開運',lat:35.3998,lng:132.6852},
         {name:'美保神社',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Miho-jinja_haiden.jpg/960px-Miho-jinja_haiden.jpg',deity:'事代主神・三穂津姫命',addr:'島根県松江市美保関町美保関608',loc:'島根県松江市',move:'約1時間30分',benefit:'商売繁盛・海上安全',lat:35.5622,lng:133.3067}
       ]
     },
     {
-      id:'r3', name:'お伊勢参り', emoji:'☀️',
+      id:'r3', name:'お伊勢参り【三重県】', emoji:'☀️',
       transport:'バス', time:'約7時間', totalMove:'総移動時間 約1時間10分',
       desc:'「一生に一度はお伊勢参り」。まず二見浦の夫婦岩で心身を清め、豊受大御神の外宮から天照大御神の内宮へ——江戸時代の旅人が守った正式順路をたどります。締めくくりは神宮の鬼門を守る朝熊岳金剛證寺。「お伊勢参らば朝熊をかけよ」と伊勢音頭に唄われた満願の地です',
       tags:['正式順路','一生に一度'],
@@ -59,7 +59,7 @@
       ]
     },
     {
-      id:'r4', name:'熊野三山', emoji:'🦅',
+      id:'r4', name:'熊野三山【和歌山県】', emoji:'🦅',
       transport:'車', time:'約7時間', totalMove:'総移動時間 約2時間',
       desc:'蘇りの聖地・熊野。平安の昔、上皇から庶民まで「蟻の熊野詣」と呼ばれるほど人々が列をなした祈りの道の終着点が熊野三山です。導きの神・八咫烏に見守られながら本宮・速玉・那智の三大社を巡れば、過去を浄めて新しい自分に生まれ変わると伝わります。那智の大滝の轟音もぜひ体感を',
       tags:['よみがえりの聖地','世界遺産'],
@@ -72,7 +72,7 @@
       ]
     },
     {
-      id:'r5', name:'諏訪大社 四社巡り', emoji:'🌲',
+      id:'r5', name:'諏訪大社 四社巡り【長野県】', emoji:'🌲',
       transport:'車', time:'約4時間', totalMove:'総移動時間 約45分',
       desc:'諏訪湖をはさんで鎮まる上社と下社、あわせて四つのお宮をすべて参る「四社まいり」。御祭神は国譲り神話に登場する建御名方神です。七年目ごとの御柱祭で知られる日本最古級の古社で、社殿の四隅に立つ御柱に守られた境内は凛とした気に満ちています。四社で記念品がいただける授与も人気です',
       tags:['御柱','四社まいり'],
@@ -86,7 +86,7 @@
       ]
     },
     {
-      id:'r6', name:'戸隠神社 五社巡り', emoji:'⛰',
+      id:'r6', name:'戸隠神社 五社巡り【長野県】', emoji:'⛰',
       transport:'車', time:'約6時間', totalMove:'総移動時間 約2時間',
       desc:'天照大御神が隠れた天岩戸が飛来して山になった——そんな神話を持つ戸隠山の麓、五社を順に参る巡拝です。天岩戸を開いた力の神、舞を舞った芸能の神など、岩戸開き神話の神々が勢ぞろい。クライマックスは樹齢400年超の杉並木が続く約2kmの奥社参道。歩き切った先に開運の気が待っています',
       tags:['天岩戸神話','杉並木'],
@@ -101,7 +101,7 @@
       ]
     },
     {
-      id:'r7', name:'秩父三社巡り', emoji:'🐺',
+      id:'r7', name:'秩父三社巡り【埼玉県】', emoji:'🐺',
       transport:'車', time:'約7時間', totalMove:'総移動時間 約1時間50分',
       desc:'学問と開運の秩父神社、日本武尊を山火事から救った神犬伝説が残る宝登山神社、そして標高1,100mの雲上に鎮まる関東屈指のパワースポット・三峯神社。オオカミを神様のお使いとする珍しい信仰が今も息づく秩父の山々を巡り、心身を研ぎ澄ます一日です',
       tags:['オオカミ信仰','関東屈指の気'],
@@ -114,7 +114,7 @@
       ]
     },
     {
-      id:'r8', name:'京都 五社巡り', emoji:'🏮',
+      id:'r8', name:'京都 五社巡り【京都府】', emoji:'🏮',
       transport:'電車', time:'約7時間', totalMove:'総移動時間 約2時間40分',
       desc:'平安京は、四方を聖なる獣が守る「四神相応」の地に築かれました。北の玄武・上賀茂神社、西の白虎・松尾大社、南の朱雀・城南宮、東の青龍・八坂神社、そして中央の平安神宮。千年の都を守り続ける結界を一日で巡る「京都五社めぐり」です。専用色紙に御朱印を集める楽しみも',
       tags:['四神相応','専用色紙あり'],
@@ -129,7 +129,7 @@
       ]
     },
     {
-      id:'r9', name:'富士山麓両参り', emoji:'🗻',
+      id:'r9', name:'富士山麓両参り【山梨県】', emoji:'🗻',
       transport:'車', time:'約2時間30分', totalMove:'総移動時間 約15分',
       desc:'富士山の噴火を鎮めるため約1,900年前に創建されたと伝わる北口本宮冨士浅間神社。富士講の登拝門の先には、美の女神・木花開耶姫命が鎮まります。あわせて参るのは、日本三大金運神社に数えられる新屋山神社。霊峰のご神気と金運、両方をいただく実りの多い両参りです',
       tags:['金運日本一','富士のご神気'],
@@ -141,7 +141,7 @@
       ]
     },
     {
-      id:'r10', name:'筑波山神社 両参り', emoji:'💞',
+      id:'r10', name:'筑波山神社 両参り【茨城県】', emoji:'💞',
       transport:'徒歩', time:'約4時間30分', totalMove:'総移動時間 約1時間45分',
       desc:'「西の富士、東の筑波」と並び称される霊峰筑波山は、山そのものがご神体。男体山にはイザナギ、女体山にはイザナミ、夫婦二柱の神様が鎮まります。麓の拝殿からそれぞれの山頂御本殿へ登拝する両参りは、万葉の昔から続く縁結び・夫婦円満の祈りの道。山頂からの関東平野の大パノラマもご褒美です',
       tags:['縁結び','登拝'],
@@ -4954,8 +4954,10 @@
 
 /* ══════════════════════════════════════════════════════════════
    __wabiPcTop : PC版トップページ（案1）（2026-12-21 SIMBAの指示で公開）
-   ・PC（スマホ以外のブラウザ）で画面幅が 1100px 以上のときだけ、
-     <html> に wabi-pc を付けて、トップページを横に広いレイアウトにする
+   ・PC（スマホ以外のブラウザ）のときは、<html> に wabi-pc を付けて
+     トップページを横に広いレイアウトにする
+     （2026-12-21 修正：ブラウザの幅を狭めてもスマホ版に戻さない。
+       幅に合わせて列の数を減らす）
    ・中身（検索・ランキング・ルート・御朱印・投稿・記事など）は
      スマホ版の部品をそのまま使う → 機能と情報はスマホ版と同じ
    ・トップ以外のページは今まで通り（幅500pxの表示）
@@ -4969,7 +4971,7 @@
 
   var MOBILE = /Mobi|Android|iPhone|iPod|iPad/i.test(navigator.userAgent || '');
   function judge(){
-    var on = !MOBILE && window.innerWidth >= 1100;
+    var on = !MOBILE;
     document.documentElement.classList.toggle('wabi-pc', on);
   }
   judge();
@@ -4992,7 +4994,8 @@
 
     /* ヘッダー */
     P + ' > .site-hd{grid-column:1 / -1;padding:0 max(32px, calc((100% - 1504px) / 2)) !important;height:76px;background:#fff !important;border-bottom:1px solid #e8dfcf;z-index:50}',
-    P + ' .wpc-nav{display:flex;gap:26px;flex:1;margin-left:40px;align-items:center}',
+    P + ' .wpc-nav{display:flex;gap:26px;flex:1;min-width:0;margin-left:40px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap}',
+    P + ' .wpc-nav::-webkit-scrollbar{display:none}',
     P + ' .wpc-nav button{border:0;background:none;padding:8px 0;font:500 15px/1 "Noto Sans JP",sans-serif;color:#3a1d5d;cursor:pointer}',
     P + ' .wpc-nav button:hover{color:#a83320}',
     'html:not(.wabi-pc) .wpc-nav{display:none !important}',
@@ -5052,7 +5055,37 @@
     P + ' > #wabiLegal{grid-column:1 / -1;margin-top:48px !important}',
     'html.wabi-pc #osupplyList,html.wabi-pc #seasonList,html.wabi-pc #tourList,html.wabi-pc #ecGrid{max-width:100% !important;margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;scroll-padding-left:0 !important}',
     /* 画面下のメニューはトップでは隠し、同じ項目をヘッダーに出す */
-    'html.wabi-pc body:has(#pgHome.on) #wabiNav{display:none !important}'
+    'html.wabi-pc body:has(#pgHome.on) #wabiNav{display:none !important}',
+
+    /* ── 幅に合わせて列を減らす（狭めてもPCのデザインのまま） ── */
+    '@media (max-width:1279px){'
+      + P + ' .wpc-nav{gap:18px;margin-left:24px}'
+      + P + ' .wpc-nav button{font-size:14px}'
+      + P + ' > .sec > #list{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
+      + P + ' > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
+      + P + ' > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
+      + P + ' > #themeGrid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}'
+    + '}',
+    '@media (max-width:1199px){' + P + ' > .sec > #list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}' + '}',
+    '@media (max-width:1023px){'
+      + P + '.on{column-gap:16px !important}'
+      + P + ' > .sec{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"hd" "sel" "btn" "meta" "list" "more" !important}'
+      + P + ' > .sec > .selwrap{flex-direction:row !important}'
+      + P + ' > .sec > #list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}'
+      + P + ' > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(3,minmax(0,1fr)) !important}'
+      + P + ' > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}'
+      + P + ' > #themeGrid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
+      + P + ' > .community-section,' + P + ' > .home-sec:has(#artList){grid-column:2 / 14 !important}'
+      + P + ' > .home-sec:has(#osupplyList),' + P + ' > .home-sec:has(#tourList){grid-column:2 / 8 !important}'
+      + P + ' > .home-sec:has(#seasonList),' + P + ' > .home-sec:has(#ecGrid){grid-column:8 / 14 !important}'
+    + '}',
+    '@media (max-width:767px){'
+      + P + ' .hero .hero-ct{left:16px !important;width:calc(100% - 32px) !important}'
+      + P + ' .hero .hero-copy-main{font-size:28px !important}'
+      + P + ' .hero .hero-search{width:auto !important;max-width:none !important;margin:290px 16px 32px !important}'
+      + P + ' > .sec > #list,' + P + ' > .ai-preview .ai-preview-scroll,' + P + ' > .wsp-gs .wsp-gs-grid,' + P + ' > #themeGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}'
+      + P + ' > .home-sec:has(#osupplyList),' + P + ' > .home-sec:has(#tourList),' + P + ' > .home-sec:has(#seasonList),' + P + ' > .home-sec:has(#ecGrid){grid-column:2 / 14 !important}'
+    + '}'
   ].join('\n');
   var st = document.createElement('style');
   st.id = 'wabiPcTopCss';
