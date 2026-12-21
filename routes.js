@@ -4977,120 +4977,14 @@
   judge();
   window.addEventListener('resize', judge);
 
-  var P = 'html.wabi-pc body .app #pgHome';
-  var css = [
-    /* 外枠：トップのときだけ .app を全幅に */
-    'html.wabi-pc body .app:has(#pgHome.on){max-width:none !important;width:100% !important;box-shadow:none !important}',
-    'html.wabi-pc body{background:#f7f3ec !important}',
-    P + '.on{display:grid !important;grid-template-columns:minmax(32px,1fr) repeat(12,minmax(0,96px)) minmax(32px,1fr);column-gap:32px;row-gap:0;padding-bottom:40px}',
-    P + ' > *{grid-column:2 / 14;min-width:0;max-width:none !important;width:auto !important;margin-left:0 !important;margin-right:0 !important;box-sizing:border-box;order:20}',
-    /* 並び順（スマホ版のHTMLの順番とは別に、PCでは案1の順にする） */
-    P + ' > .site-hd,' + P + ' > .hero{order:0}',
-    P + ' > .tagbar{order:1}', P + ' > .sec{order:2}', P + ' > .ai-preview{order:3}', P + ' > .wsp-gs{order:4}',
-    P + ' > .community-section,' + P + ' > .home-sec:has(#artList){order:5}',
-    P + ' > .theme-section-hd{order:6}', P + ' > #themeGrid{order:7}',
-    P + ' > .home-sec:has(#osupplyList),' + P + ' > .home-sec:has(#seasonList),' + P + ' > .home-sec:has(#tourList),' + P + ' > .home-sec:has(#ecGrid){order:8;overflow:hidden}',
-    P + ' > #wabiLegal{order:9}',
-
-    /* ヘッダー */
-    P + ' > .site-hd{grid-column:1 / -1;padding:0 max(32px, calc((100% - 1504px) / 2)) !important;height:76px;background:#fff !important;border-bottom:1px solid #e8dfcf;z-index:50}',
-    P + ' .wpc-nav{display:flex;gap:26px;flex:1;min-width:0;margin-left:40px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap}',
-    P + ' .wpc-nav::-webkit-scrollbar{display:none}',
-    P + ' .wpc-nav button{border:0;background:none;padding:8px 0;font:500 15px/1 "Noto Sans JP",sans-serif;color:#3a1d5d;cursor:pointer}',
-    P + ' .wpc-nav button:hover{color:#a83320}',
-    'html:not(.wabi-pc) .wpc-nav{display:none !important}',
-
-    /* 大きな写真のトップ */
-    P + ' > .hero{grid-column:1 / -1;position:relative !important;min-height:640px;padding:0 !important;overflow:hidden;background:#f7f3ec !important;border-radius:0 !important}',
-    P + ' .hero .hero-bg-wrap{position:absolute !important;inset:0 !important;aspect-ratio:auto !important;height:auto !important;background:url(hero-pc.jpg) center 62% / cover no-repeat !important;border-radius:0 !important}',
-    P + ' .hero .hero-ov{background:linear-gradient(90deg,rgba(247,243,236,.96) 0%,rgba(247,243,236,.9) 34%,rgba(247,243,236,.25) 62%,rgba(247,243,236,0) 80%) !important;opacity:1 !important}',
-    P + ' .hero .hero-ct{position:absolute !important;left:max(32px, calc((100% - 1504px) / 2));top:40px;width:640px !important;max-width:640px !important;height:auto !important;padding:0 !important;justify-content:flex-start !important;text-align:left !important;overflow:visible !important}',
-    P + ' .hero .hero-icon{display:none !important}',
-    P + ' .hero .hero-copy{width:auto !important;height:auto !important;text-align:left !important;margin:0 !important;padding:0 !important}',
-    P + ' .hero .hero-ct{display:block !important}',
-    P + ' .hero .hero-copy-main{font-size:36px !important;line-height:1.4 !important;text-align:left !important}',
-    P + ' .hero .hero-copy-main span{display:block !important}',
-    P + ' .hero .hero-copy-sub{font-size:15px !important;line-height:1.8 !important;margin-top:10px !important;text-align:left !important;max-height:none !important;overflow:visible !important;-webkit-line-clamp:unset !important}',
-    P + ' .hero .hero-search{position:relative !important;z-index:2;width:560px !important;max-width:560px !important;margin:300px 0 56px max(32px, calc((100% - 1504px) / 2)) !important;box-shadow:0 16px 40px rgba(58,29,93,.14) !important}',
-
-    /* テーマのボタン列：全幅の紫の帯 */
-    P + ' > .tagbar{grid-column:1 / -1;padding:10px max(32px, calc((100% - 1504px) / 2)) !important;border-radius:0 !important}',
-    P + ' > .tagbar .tagrow{flex-wrap:wrap !important;overflow:visible !important;max-width:none !important}',
-
-    /* ランキング：左に検索、右に5列 */
-    P + ' > .sec{display:grid !important;grid-template-columns:280px minmax(0,1fr);grid-template-areas:"hd hd" "sel list" "btn list" "meta list" ". list" ". more";column-gap:32px;row-gap:12px;align-content:start;padding:48px 0 16px !important}',
-    P + ' > .sec > .sechd{grid-area:hd}',
-    P + ' > .sec > .selwrap{grid-area:sel;flex-direction:column !important;gap:10px !important}',
-    P + ' > .sec > .selwrap .sel{width:100% !important}',
-    P + ' > .sec > .btn-search{grid-area:btn;width:100% !important;margin:0 !important}',
-    P + ' > .sec > .rmeta{grid-area:meta}',
-    P + ' > .sec > #list{grid-area:list;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:16px !important;align-self:start}',
-    P + ' > .sec > .wabi-more-rank{grid-area:more;justify-self:start}',
-
-    /* おすすめ巡拝ルート：5列 */
-    P + ' > .ai-preview{margin-top:40px !important}',
-    P + ' > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:16px !important;overflow:visible !important}',
-
-    /* 御朱印：6列 */
-    P + ' > .wsp-gs{padding:40px 0 8px !important}',
-    P + ' > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:16px !important}',
-    P + ' > .wsp-gs .wsp-gs-all{max-width:360px;margin-left:auto;margin-right:auto}',
-
-    /* みんなの最新投稿 ｜ おすすめ記事 */
-    P + ' > .community-section{grid-column:2 / 8;padding:40px 0 0 !important}',
-    P + ' > .community-section .wcp-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}',
-    P + ' > .home-sec:has(#artList){grid-column:8 / 14;padding:40px 0 0 !important}',
-
-    /* テーマで巡るベスト10：7列 */
-    P + ' > .theme-section-hd{padding:48px 0 0 !important}',
-    P + ' > #themeGrid{grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:14px !important;padding:16px 0 0 !important}',
-
-    /* 参拝のお供｜イベント｜ツアー｜御朱印グッズ：4列 */
-    P + ' > .home-sec:has(#osupplyList){grid-column:2 / 5;padding:48px 0 0 !important}',
-    P + ' > .home-sec:has(#seasonList){grid-column:5 / 8;padding:48px 0 0 !important}',
-    P + ' > .home-sec:has(#tourList){grid-column:8 / 11;padding:48px 0 0 !important}',
-    P + ' > .home-sec:has(#ecGrid){grid-column:11 / 14;padding:48px 0 0 !important}',
-    P + ' > .home-sec:has(#osupplyList) > div:last-child,' + P + ' > .home-sec:has(#seasonList) > div:last-child,' + P + ' > .home-sec:has(#tourList) > div:last-child,' + P + ' > .home-sec:has(#ecGrid) > div:last-child{overflow-x:auto !important}',
-
-    P + ' > #wabiLegal{grid-column:1 / -1;margin-top:48px !important}',
-    'html.wabi-pc #osupplyList,html.wabi-pc #seasonList,html.wabi-pc #tourList,html.wabi-pc #ecGrid{max-width:100% !important;margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;scroll-padding-left:0 !important}',
-    /* 画面下のメニューはトップでは隠し、同じ項目をヘッダーに出す */
-    'html.wabi-pc body:has(#pgHome.on) #wabiNav{display:none !important}',
-
-    /* ── 幅に合わせて列を減らす（狭めてもPCのデザインのまま） ── */
-    '@media (max-width:1279px){'
-      + P + ' .wpc-nav{gap:18px;margin-left:24px}'
-      + P + ' .wpc-nav button{font-size:14px}'
-      + P + ' > .sec > #list{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
-      + P + ' > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
-      + P + ' > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
-      + P + ' > #themeGrid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}'
-    + '}',
-    '@media (max-width:1199px){' + P + ' > .sec > #list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}' + '}',
-    '@media (max-width:1023px){'
-      + P + '.on{column-gap:16px !important}'
-      + P + ' > .sec{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"hd" "sel" "btn" "meta" "list" "more" !important}'
-      + P + ' > .sec > .selwrap{flex-direction:row !important}'
-      + P + ' > .sec > #list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}'
-      + P + ' > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(3,minmax(0,1fr)) !important}'
-      + P + ' > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}'
-      + P + ' > #themeGrid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}'
-      + P + ' > .community-section,' + P + ' > .home-sec:has(#artList){grid-column:2 / 14 !important}'
-      + P + ' > .home-sec:has(#osupplyList),' + P + ' > .home-sec:has(#tourList){grid-column:2 / 8 !important}'
-      + P + ' > .home-sec:has(#seasonList),' + P + ' > .home-sec:has(#ecGrid){grid-column:8 / 14 !important}'
-    + '}',
-    '@media (max-width:767px){'
-      + P + ' .hero .hero-ct{left:16px !important;width:calc(100% - 32px) !important}'
-      + P + ' .hero .hero-copy-main{font-size:28px !important}'
-      + P + ' .hero .hero-search{width:auto !important;max-width:none !important;margin:290px 16px 32px !important}'
-      + P + ' > .sec > #list,' + P + ' > .ai-preview .ai-preview-scroll,' + P + ' > .wsp-gs .wsp-gs-grid,' + P + ' > #themeGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}'
-      + P + ' > .home-sec:has(#osupplyList),' + P + ' > .home-sec:has(#tourList),' + P + ' > .home-sec:has(#seasonList),' + P + ' > .home-sec:has(#ecGrid){grid-column:2 / 14 !important}'
-    + '}'
-  ].join('\n');
-  var st = document.createElement('style');
-  st.id = 'wabiPcTopCss';
-  st.textContent = css;
-  (document.head || document.documentElement).appendChild(st);
+  // 見た目（CSS）は pc-top.css にある。index.html の <head> で先に読み込むので、
+  // 開いた瞬間からPC版で表示される（スマホ版が一瞬見えない）。
+  // 念のため、読み込まれていなければここで足す。
+  if (!document.querySelector('link[href*="pc-top.css"]')) {
+    var ln = document.createElement('link');
+    ln.rel = 'stylesheet'; ln.href = 'pc-top.css?v=20261221b';
+    (document.head || document.documentElement).appendChild(ln);
+  }
 
   // ヘッダーのメニュー（PCだけ表示。押すとトップの該当コーナーへ移動）
   var MENU = [
@@ -5135,7 +5029,124 @@
     if (logo && logo.nextSibling) hd.insertBefore(nav, logo.nextSibling); else hd.appendChild(nav);
     return true;
   }
+
+  // 幅が足りないときは、入りきらないメニューを後ろから隠す（文字が切れたり、ログインと重ならないように）
+  function fit(){
+    var nav = document.querySelector('#pgHome .wpc-nav');
+    if (!nav || !document.documentElement.classList.contains('wabi-pc')) return;
+    var bs = nav.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].style.display = '';
+    for (var k = bs.length - 1; k > 0 && nav.scrollWidth > nav.clientWidth + 1; k--) bs[k].style.display = 'none';
+  }
+  window.addEventListener('resize', function(){ clearTimeout(fit._t); fit._t = setTimeout(fit, 80); });
+  setTimeout(fit, 300); setTimeout(fit, 1500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   if (!addNav()){
     var n = 0, iv = setInterval(function(){ if (addNav() || ++n > 50) clearInterval(iv); }, 200);
   }
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   __wabiBackBtn : ブラウザの「戻る」で、ひとつ前の画面に戻る（2026-12-21）
+
+   ★何が起きていたか★
+   寺社の詳しいページ・記事・ルート・地図・マイページなどは、
+   同じページの上に「重ねて」開く作りで、ブラウザの履歴に残っていなかった。
+   そのため「戻る」を押すと、わびなびの前に見ていたページ（Google検索など）まで戻っていた。
+
+   ★直し方★
+   ・画面いっぱいの重ね画面が開いたら、履歴に1つ積む
+   ・「戻る」が押されたら、いちばん上の重ね画面だけを閉じる
+     （その画面の「‹」ボタンを押したのと同じ動き。ボタンが無い画面はホームに戻る）
+   ・画面の「‹」や「×」で閉じたときは、積んだ履歴も1つ消す
+     （そうしないと、次に「戻る」を押したとき何も起きない1回が生まれるため）
+   ・重ね画面が何も開いていないときの「戻る」は、今まで通りブラウザに任せる
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  if (window.__wabiBackBtn) return;
+  window.__wabiBackBtn = true;
+  if (!window.history || !history.pushState) return;
+
+  var IGNORE_IDS = { wabiBackdrop: 1, wabiNav: 1 };
+  var stack = [];          // 開いている重ね画面（開いた順）
+  var skipPop = 0;         // 自分で history.go(-n) したときの popstate を無視する回数
+
+  // 画面の半分以上を覆っている重ね画面を探す
+  function layers(){
+    var W = window.innerWidth, H = window.innerHeight, out = [];
+    var kids = document.body ? [].slice.call(document.body.children) : [];
+    var app = document.querySelector('.app');
+    if (app) kids = kids.concat([].slice.call(app.children));   // 寺社の詳しいページや地図は .app の中にある
+    for (var i = 0; i < kids.length; i++){
+      var e = kids[i];
+      if (!e.id && !e.className) continue;
+      if (IGNORE_IDS[e.id] || e.tagName === 'SCRIPT' || e.tagName === 'INPUT' || e.classList.contains('app')) continue;
+      var c = getComputedStyle(e);
+      if (c.position !== 'fixed' || c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) continue;
+      var r = e.getBoundingClientRect();
+      var w = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0));
+      var h = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0));
+      if (w * h < W * H * 0.5) continue;
+      out.push(e);
+    }
+    return out;
+  }
+
+  function sync(){
+    var now = layers();
+    var added = now.filter(function(e){ return stack.indexOf(e) < 0; });
+    var removed = stack.filter(function(e){ return now.indexOf(e) < 0; });
+    if (!added.length && !removed.length) return;
+    stack = stack.filter(function(e){ return now.indexOf(e) >= 0; }).concat(added);
+    var net = added.length - removed.length;
+    try {
+      if (net > 0) { for (var i = 0; i < net; i++) history.pushState({ wabiLayer: true }, ''); }
+      else if (net < 0) { skipPop++; history.go(net); }
+    } catch(e){}
+  }
+
+  // その画面の「戻る」「閉じる」ボタンを探して押す
+  var TABS = { pgMap: 1, wcMypage: 1, wabiFeedPg: 1 };   // 下のメニューで開く画面（地図・マイページ・みんなの投稿）
+  function closeLayer(el){
+    var all = el.querySelectorAll('*'), btn = null, i, t, r;
+    var home = document.querySelector('#wabiNav .wn[data-k="home"]');
+    if (TABS[el.id] && home) { home.click(); all = []; }
+    for (i = 0; i < all.length && !btn; i++){
+      t = (all[i].textContent || '').trim();
+      if (all[i].children.length <= 1 && /^(‹|×|✕|←|＜|戻る|閉じる)$/.test(t)) {
+        r = all[i].getBoundingClientRect(); if (r.width > 0 && r.height > 0) btn = all[i];
+      }
+    }
+    for (i = 0; i < all.length && !btn; i++){
+      var oc = all[i].getAttribute && all[i].getAttribute('onclick') || '';
+      if (/close|back|hide/i.test(oc)) { r = all[i].getBoundingClientRect(); if (r.width > 0 && r.height > 0) btn = all[i]; }
+    }
+    if (btn) { btn.click(); }
+    else if (!TABS[el.id] && home) { home.click(); }   // 閉じるボタンが見つからない画面はホームへ
+    // それでも残っていたら直接隠す
+    setTimeout(function(){
+      var c = getComputedStyle(el);
+      if (c.display !== 'none' && c.visibility !== 'hidden') {
+        el.classList.remove('show');
+        if (getComputedStyle(el).display !== 'none') el.style.display = 'none';
+      }
+      sync();
+    }, 400);
+  }
+
+  window.addEventListener('popstate', function(){
+    if (skipPop > 0) { skipPop--; return; }
+    if (!stack.length) return;          // 何も開いていない → ブラウザの通常の「戻る」
+    var top = stack.pop();
+    closeLayer(top);
+  });
+
+  var queued = false;
+  function queue(){ if (queued) return; queued = true; requestAnimationFrame(function(){ queued = false; sync(); }); }
+  function start(){
+    new MutationObserver(queue).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class'] });
+    sync();
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

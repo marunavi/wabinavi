@@ -30,7 +30,8 @@
 
 **PC版トップ（2026-12-21〜公開中）**: `pc.html` ではなく、`routes.js` の `__wabiPcTop` が
 PC（スマホUA以外）のとき幅に関係なく `<html>` に `wabi-pc` を付け（幅に応じて列数を減らす）、スマホ版トップの部品を
-横広に並べ替えている（写真は `hero-pc.jpg`）。トップ以外のページは今まで通り。
+横広に並べ替えている（写真は `hero-pc.jpg`）。見た目のCSSは `pc-top.css`（index.html の <head> で読む。
+一瞬スマホ版が見えるのを防ぐため）。トップ以外のページは今まで通り。
 デザイン元：claude.ai のデザインキャンバス「わびなび PC版トップページ モックアップ」案1
 | `articles-data.json` | 19KB | 記事の一覧データ |
 | `articles/神社/` `articles/寺院/` | | 記事の実体（.md と .html の両方） |
@@ -80,6 +81,8 @@ PC（スマホUA以外）のとき幅に関係なく `<html>` に `wabi-pc` を�
   そのときGoogleはエラーにせず「地図に赤い×」の100pxの画像を返す（onerrorでは気づけない）。
   `naturalWidth <= 120` を失敗とみなす。URLを長く保存しない（投稿写真は1時間）。
   救済は `routes.js` の `__wabiImgRescue`（ウィキペディアの代表写真に差し替え、2026-12-20）
+- **ブラウザの「戻る」**: 重ね画面は履歴に残らない作りなので、`routes.js` の `__wabiBackBtn` が
+  画面の半分以上を覆う fixed 要素（body直下と .app 直下）を見張り、開いたら pushState、戻るで一番上だけ閉じる（2026-12-21）
 - **GitHubのアップロードURLは `/upload/<ブランチ>/<パス>`。**
   `/upload/data` はブランチ`data`の意味になる。正しくは `/upload/main/data`
 

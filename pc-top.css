@@ -1,0 +1,66 @@
+/* PC版トップページ（案1）の見た目。2026-12-21
+   routes.js の __wabiPcTop から移した（表示が一瞬スマホ版になるのを防ぐため、index.html の <head> で読む）
+   PC（スマホ以外）のときだけ <html class="wabi-pc"> が付く */
+html.wabi-pc body .app:has(#pgHome.on){max-width:none !important;width:100% !important;box-shadow:none !important}
+html.wabi-pc body{background:#f7f3ec !important}
+html.wabi-pc body .app #pgHome.on{display:grid !important;grid-template-columns:minmax(32px,1fr) repeat(12,minmax(0,96px)) minmax(32px,1fr);column-gap:32px;row-gap:0;padding-bottom:40px}
+html.wabi-pc body .app #pgHome > *{grid-column:2 / 14;min-width:0;max-width:none !important;width:auto !important;margin-left:0 !important;margin-right:0 !important;box-sizing:border-box;order:20}
+html.wabi-pc body .app #pgHome > .site-hd,html.wabi-pc body .app #pgHome > .hero{order:0}
+html.wabi-pc body .app #pgHome > .tagbar{order:1}
+html.wabi-pc body .app #pgHome > .sec{order:2}
+html.wabi-pc body .app #pgHome > .ai-preview{order:3}
+html.wabi-pc body .app #pgHome > .wsp-gs{order:4}
+html.wabi-pc body .app #pgHome > .community-section,html.wabi-pc body .app #pgHome > .home-sec:has(#artList){order:5}
+html.wabi-pc body .app #pgHome > .theme-section-hd{order:6}
+html.wabi-pc body .app #pgHome > #themeGrid{order:7}
+html.wabi-pc body .app #pgHome > .home-sec:has(#osupplyList),html.wabi-pc body .app #pgHome > .home-sec:has(#seasonList),html.wabi-pc body .app #pgHome > .home-sec:has(#tourList),html.wabi-pc body .app #pgHome > .home-sec:has(#ecGrid){order:8;overflow:hidden}
+html.wabi-pc body .app #pgHome > #wabiLegal{order:9}
+html.wabi-pc body .app #pgHome > .site-hd{grid-column:1 / -1;padding:0 max(32px, calc((100% - 1504px) / 2)) !important;height:76px;background:#fff !important;border-bottom:1px solid #e8dfcf;z-index:50}
+html.wabi-pc body .app #pgHome .wpc-nav{display:flex;gap:26px;flex:1;min-width:0;margin-left:40px;align-items:center;overflow:hidden;white-space:nowrap}
+html.wabi-pc body .app #pgHome .wpc-nav::-webkit-scrollbar{display:none}
+html.wabi-pc body .app #pgHome .wpc-nav button{border:0;background:none;padding:8px 0;font:500 15px/1 "Noto Sans JP",sans-serif;color:#3a1d5d;cursor:pointer}
+html.wabi-pc body .app #pgHome .wpc-nav button:hover{color:#a83320}
+html:not(.wabi-pc) .wpc-nav{display:none !important}
+html.wabi-pc body .app #pgHome > .hero{grid-column:1 / -1;position:relative !important;min-height:640px;padding:0 !important;overflow:hidden;background:#f7f3ec !important;border-radius:0 !important}
+html.wabi-pc body .app #pgHome .hero .hero-bg-wrap{position:absolute !important;inset:0 !important;aspect-ratio:auto !important;height:auto !important;background:url(hero-pc.jpg) center 62% / cover no-repeat !important;border-radius:0 !important}
+html.wabi-pc body .app #pgHome .hero .hero-ov{background:linear-gradient(90deg,rgba(247,243,236,.96) 0%,rgba(247,243,236,.9) 34%,rgba(247,243,236,.25) 62%,rgba(247,243,236,0) 80%) !important;opacity:1 !important}
+html.wabi-pc body .app #pgHome .hero .hero-ct{position:absolute !important;left:max(32px, calc((100% - 1504px) / 2));top:40px;width:640px !important;max-width:640px !important;height:auto !important;padding:0 !important;justify-content:flex-start !important;text-align:left !important;overflow:visible !important}
+html.wabi-pc body .app #pgHome .hero .hero-icon{display:none !important}
+html.wabi-pc body .app #pgHome .hero .hero-copy{width:auto !important;height:auto !important;text-align:left !important;margin:0 !important;padding:0 !important}
+html.wabi-pc body .app #pgHome .hero .hero-ct{display:block !important}
+html.wabi-pc body .app #pgHome .hero .hero-copy-main{font-size:36px !important;line-height:1.4 !important;text-align:left !important}
+html.wabi-pc body .app #pgHome .hero .hero-copy-main span{display:block !important}
+html.wabi-pc body .app #pgHome .hero .hero-copy-sub{font-size:15px !important;line-height:1.8 !important;margin-top:10px !important;text-align:left !important;max-height:none !important;overflow:visible !important;-webkit-line-clamp:unset !important}
+html.wabi-pc body .app #pgHome .hero .hero-search{position:relative !important;z-index:2;width:560px !important;max-width:560px !important;margin:300px 0 56px max(32px, calc((100% - 1504px) / 2)) !important;box-shadow:0 16px 40px rgba(58,29,93,.14) !important}
+html.wabi-pc body .app #pgHome > .tagbar{grid-column:1 / -1;padding:10px max(32px, calc((100% - 1504px) / 2)) !important;border-radius:0 !important}
+html.wabi-pc body .app #pgHome > .tagbar .tagrow{flex-wrap:wrap !important;overflow:visible !important;max-width:none !important}
+html.wabi-pc body .app #pgHome > .sec{display:grid !important;grid-template-columns:280px minmax(0,1fr);grid-template-areas:"hd hd" "sel list" "btn list" "meta list" ". list" ". more";column-gap:32px;row-gap:12px;align-content:start;padding:48px 0 16px !important}
+html.wabi-pc body .app #pgHome > .sec > .sechd{grid-area:hd}
+html.wabi-pc body .app #pgHome > .sec > .selwrap{grid-area:sel;flex-direction:column !important;gap:10px !important}
+html.wabi-pc body .app #pgHome > .sec > .selwrap .sel{width:100% !important}
+html.wabi-pc body .app #pgHome > .sec > .btn-search{grid-area:btn;width:100% !important;margin:0 !important}
+html.wabi-pc body .app #pgHome > .sec > .rmeta{grid-area:meta}
+html.wabi-pc body .app #pgHome > .sec > #list{grid-area:list;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:16px !important;align-self:start}
+html.wabi-pc body .app #pgHome > .sec > .wabi-more-rank{grid-area:more;justify-self:start}
+html.wabi-pc body .app #pgHome > .ai-preview{margin-top:40px !important}
+html.wabi-pc body .app #pgHome > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:16px !important;overflow:visible !important}
+html.wabi-pc body .app #pgHome > .wsp-gs{padding:40px 0 8px !important}
+html.wabi-pc body .app #pgHome > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:16px !important}
+html.wabi-pc body .app #pgHome > .wsp-gs .wsp-gs-all{max-width:360px;margin-left:auto;margin-right:auto}
+html.wabi-pc body .app #pgHome > .community-section{grid-column:2 / 8;padding:40px 0 0 !important}
+html.wabi-pc body .app #pgHome > .community-section .wcp-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+html.wabi-pc body .app #pgHome > .home-sec:has(#artList){grid-column:8 / 14;padding:40px 0 0 !important}
+html.wabi-pc body .app #pgHome > .theme-section-hd{padding:48px 0 0 !important}
+html.wabi-pc body .app #pgHome > #themeGrid{grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:14px !important;padding:16px 0 0 !important}
+html.wabi-pc body .app #pgHome > .home-sec:has(#osupplyList){grid-column:2 / 5;padding:48px 0 0 !important}
+html.wabi-pc body .app #pgHome > .home-sec:has(#seasonList){grid-column:5 / 8;padding:48px 0 0 !important}
+html.wabi-pc body .app #pgHome > .home-sec:has(#tourList){grid-column:8 / 11;padding:48px 0 0 !important}
+html.wabi-pc body .app #pgHome > .home-sec:has(#ecGrid){grid-column:11 / 14;padding:48px 0 0 !important}
+html.wabi-pc body .app #pgHome > .home-sec:has(#osupplyList) > div:last-child,html.wabi-pc body .app #pgHome > .home-sec:has(#seasonList) > div:last-child,html.wabi-pc body .app #pgHome > .home-sec:has(#tourList) > div:last-child,html.wabi-pc body .app #pgHome > .home-sec:has(#ecGrid) > div:last-child{overflow-x:auto !important}
+html.wabi-pc body .app #pgHome > #wabiLegal{grid-column:1 / -1;margin-top:48px !important}
+html.wabi-pc #osupplyList,html.wabi-pc #seasonList,html.wabi-pc #tourList,html.wabi-pc #ecGrid{max-width:100% !important;margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;scroll-padding-left:0 !important}
+html.wabi-pc body:has(#pgHome.on) #wabiNav{display:none !important}
+@media (max-width:1279px){html.wabi-pc body .app #pgHome .wpc-nav{gap:18px;margin-left:24px}html.wabi-pc body .app #pgHome .wpc-nav button{font-size:14px}html.wabi-pc body .app #pgHome > .sec > #list{grid-template-columns:repeat(4,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(4,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > #themeGrid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}}
+@media (max-width:1199px){html.wabi-pc body .app #pgHome > .sec > #list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:1023px){html.wabi-pc body .app #pgHome.on{column-gap:16px !important}html.wabi-pc body .app #pgHome > .sec{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"hd" "sel" "btn" "meta" "list" "more" !important}html.wabi-pc body .app #pgHome > .sec > .selwrap{flex-direction:row !important}html.wabi-pc body .app #pgHome > .sec > #list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > .ai-preview .ai-preview-scroll{grid-template-columns:repeat(3,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > .wsp-gs .wsp-gs-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > #themeGrid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > .community-section,html.wabi-pc body .app #pgHome > .home-sec:has(#artList){grid-column:2 / 14 !important}html.wabi-pc body .app #pgHome > .home-sec:has(#osupplyList),html.wabi-pc body .app #pgHome > .home-sec:has(#tourList){grid-column:2 / 8 !important}html.wabi-pc body .app #pgHome > .home-sec:has(#seasonList),html.wabi-pc body .app #pgHome > .home-sec:has(#ecGrid){grid-column:8 / 14 !important}}
+@media (max-width:767px){html.wabi-pc body .app #pgHome .hero .hero-ct{left:16px !important;width:calc(100% - 32px) !important}html.wabi-pc body .app #pgHome .hero .hero-copy-main{font-size:28px !important}html.wabi-pc body .app #pgHome .hero .hero-search{width:auto !important;max-width:none !important;margin:290px 16px 32px !important}html.wabi-pc body .app #pgHome > .sec > #list,html.wabi-pc body .app #pgHome > .ai-preview .ai-preview-scroll,html.wabi-pc body .app #pgHome > .wsp-gs .wsp-gs-grid,html.wabi-pc body .app #pgHome > #themeGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}html.wabi-pc body .app #pgHome > .home-sec:has(#osupplyList),html.wabi-pc body .app #pgHome > .home-sec:has(#tourList),html.wabi-pc body .app #pgHome > .home-sec:has(#seasonList),html.wabi-pc body .app #pgHome > .home-sec:has(#ecGrid){grid-column:2 / 14 !important}}
