@@ -1,57 +1,24 @@
 [
   {
-    "id": "e2612-01",
-    "title": "秩父神社 秩父夜祭",
-    "sub": "日本三大曳山祭。屋台と冬の花火",
-    "area": "埼玉",
-    "place": "秩父神社",
-    "period": "2026年12月2日（水）宵宮／3日（木）大祭",
+    "id": "e2701-01",
+    "title": "西宮神社 十日えびす",
+    "sub": "えびす神社の総本社。開門神事福男選び",
+    "area": "兵庫",
+    "place": "西宮神社",
+    "period": "2027年1月9日（土）宵えびす／10日（日）本えびす（福男選び 午前6時）／11日（月・祝）残り福",
     "tag": "冬",
-    "photo": "秩父神社",
-    "url": "https://www.chichibu-jinja.or.jp/yomatsuri/"
+    "photo": "西宮神社",
+    "url": "https://nishinomiya-ebisu.jp/tookaebisu/index.html"
   },
   {
-    "id": "e2612-02",
-    "title": "泉岳寺 冬の義士祭",
-    "sub": "赤穂四十七義士の墓所で営む供養祭",
-    "area": "東京",
-    "place": "萬松山 泉岳寺",
-    "period": "2026年12月12日（土）〜14日（月）",
+    "id": "e2701-02",
+    "title": "成田山新勝寺 初不動",
+    "sub": "初詣の節目となる一年最初のお不動さまの縁日",
+    "area": "千葉",
+    "place": "大本山 成田山新勝寺",
+    "period": "2027年1月28日（木）",
     "tag": "冬",
-    "photo": "泉岳寺",
-    "url": "https://sengakuji.or.jp/event/akougishi.html"
-  },
-  {
-    "id": "e2612-03",
-    "title": "春日大社 春日若宮おん祭",
-    "sub": "平安から続く古都奈良の年末の大祭",
-    "area": "奈良",
-    "place": "春日大社",
-    "period": "12月15日〜18日",
-    "tag": "冬",
-    "photo": "春日大社",
-    "url": "https://onmatsuri.kasugataisha.or.jp/"
-  },
-  {
-    "id": "e2612-04",
-    "title": "秋葉山本宮秋葉神社 火まつり",
-    "sub": "火防の総本宮で夜に舞う古式の神事",
-    "area": "静岡",
-    "place": "秋葉山本宮秋葉神社",
-    "period": "2026年12月15日（火）〜16日（水）火まつりは16日22:00〜",
-    "tag": "冬",
-    "photo": "秋葉山本宮秋葉神社",
-    "url": "https://www.akihasanhongu.jp/himatsuri/"
-  },
-  {
-    "id": "e2612-05",
-    "title": "浅草寺 羽子板市",
-    "sub": "江戸の歳の市を伝える年末の風物詩",
-    "area": "東京",
-    "place": "金龍山 浅草寺",
-    "period": "2026年12月17日（木）〜19日（土）",
-    "tag": "冬",
-    "photo": "浅草寺",
-    "url": "https://www.senso-ji.jp/annual_event/21.html"
+    "photo": "成田山新勝寺",
+    "url": "https://www.naritasan.or.jp/lp_special/"
   }
 ]
