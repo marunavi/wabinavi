@@ -5168,7 +5168,10 @@
     'html.wabi-pc #seasonList .wev-card .bd{padding:16px 18px 18px;}',
     'html.wabi-pc #seasonList .wev-card .tt{font-size:17px;}',
     'html.wabi-pc #seasonList .wev-card .sb,html.wabi-pc #seasonList .wev-card .pd{font-size:13px;}',
-    'html.wabi-pc #seasonList .wev-card .go{font-size:12.5px;}'
+    'html.wabi-pc #seasonList .wev-card .go{font-size:12.5px;}',
+    /* 「参拝のお供」も同じく1枚ずつ（2026-12-26 SIMBAさんの指示） */
+    'html.wabi-pc #osupplyList{scroll-snap-type:x mandatory;}',
+    'html.wabi-pc #osupplyList .osupply-card{flex:0 0 100% !important;width:100% !important;max-width:none !important;scroll-snap-align:start;}'
   ].join('\n');
   (document.head || document.documentElement).appendChild(css);
 })();
