@@ -5150,3 +5150,25 @@
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
+
+/* ══════════════════════════════════════════════════════════════
+   PCのトップ「この時期おすすめイベント」を1枚ずつ大きく見せる（2026-12-26）
+   SIMBAさんの指示：カードが1枚半ずつ見えて中途半端。1枚にして見やすく。
+   PC（html.wabi-pc）だけに効かせる。スマホの見た目は変えない。
+   2枚目以降は横スクロール（1枚ずつピタッと止まる）か「もっと見る」で見る。
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  if (window.__wabiPcEvOne) return;
+  window.__wabiPcEvOne = true;
+  var css = document.createElement('style');
+  css.id = 'wabiPcEvOne';
+  css.textContent = [
+    'html.wabi-pc #seasonList{scroll-snap-type:x mandatory;}',
+    'html.wabi-pc #seasonList .wev-card{flex:0 0 100% !important;width:100% !important;max-width:none !important;scroll-snap-align:start;}',
+    'html.wabi-pc #seasonList .wev-card .bd{padding:16px 18px 18px;}',
+    'html.wabi-pc #seasonList .wev-card .tt{font-size:17px;}',
+    'html.wabi-pc #seasonList .wev-card .sb,html.wabi-pc #seasonList .wev-card .pd{font-size:13px;}',
+    'html.wabi-pc #seasonList .wev-card .go{font-size:12.5px;}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(css);
+})();
