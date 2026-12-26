@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <script>/* PC版トップ：開いた瞬間からPCのデザインにする（2026-12-21） */if(!/Mobi|Android|iPhone|iPod|iPad/i.test(navigator.userAgent||""))document.documentElement.classList.add("wabi-pc");</script>
 <link rel="stylesheet" href="pc-top.css?v=20261221b">
+<style>/* 読み込み中は前の赤いデザインを見せない（2026-12-26）。concierge.js まで読み終えたら html に wabi-ready が付いて表示される */
+html:not(.wabi-ready){background:#f7f3ec}
+html:not(.wabi-ready) body{opacity:0}
+html:not(.wabi-ready)::after{content:"わびなび";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px/1 "Shippori Mincho",serif;letter-spacing:.2em;color:#3a1d5d;background:#f7f3ec;z-index:2147483647}
+html.wabi-ready body{opacity:1;transition:opacity .2s}
+</style>
+<script>/* 万一読み込みが止まっても6秒で必ず表示する */setTimeout(function(){document.documentElement.classList.add("wabi-ready")},6000);</script>
 <script>
 (function(){
   try {
@@ -7474,5 +7481,5 @@ function startNavi() {
 }
 
 </script>
-<script>var _wv=Date.now();/* concierge.js は881KBあり、毎回ダウンロードし直すと表示が遅れるため5分単位でキャッシュを効かせる */var _wv5=Math.floor(Date.now()/300000);var _ws=document.createElement("script");_ws.src="routes.js?v="+_wv;_ws.onload=function(){var _wc=document.createElement("script");_wc.src="concierge.js?v="+_wv5;document.body.appendChild(_wc);};document.body.appendChild(_ws);</script></body>
+<script>var _wv=Date.now();/* concierge.js は881KBあり、毎回ダウンロードし直すと表示が遅れるため5分単位でキャッシュを効かせる */var _wv5=Math.floor(Date.now()/300000);var _ws=document.createElement("script");_ws.src="routes.js?v="+_wv5;/* 2026-12-26 routes.js も5分単位のキャッシュに（毎回206KBを取り直すと表示まで待たされるため） */var _wr=function(){setTimeout(function(){document.documentElement.classList.add("wabi-ready")},150)};_ws.onerror=_wr;_ws.onload=function(){var _wc=document.createElement("script");_wc.src="concierge.js?v="+_wv5;_wc.onload=_wr;_wc.onerror=_wr;document.body.appendChild(_wc);};document.body.appendChild(_ws);</script></body>
 </html>
